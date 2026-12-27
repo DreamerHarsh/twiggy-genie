@@ -1,4 +1,4 @@
-
+import traceback
 import json
 import os
 import secrets
@@ -733,7 +733,7 @@ async def genie_chat(
 
     except Exception as exc:
         ORDER_APPROVALS.pop(token, None)
-
+        traceback.print_exception(exc)
         raise HTTPException(
             status_code=500,
             detail=f"Genie error: {str(exc)}"
