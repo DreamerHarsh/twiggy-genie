@@ -32,7 +32,6 @@ PyJWT==2.15.1
 python-dateutil==4.0.0
 python-dotenv==1.2.5
 python-multipart==0.0.37
-pywin32==312
 PyYAML==6.0.5
 referencing==0.37.0
 requests==2.34.2
