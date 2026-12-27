@@ -763,13 +763,29 @@ def reset_genie_chat(auth=Depends(get_current_user)):
 
 # Import MCP after defining the Commerce API functions.
 from app.mcp_server import mcp
+from mcp.server.transport_security import TransportSecuritySettings
 
+
+# Allow the deployed Render hostname and local development
+transport_security = TransportSecuritySettings(
+    allowed_hosts=[
+        "twiggy-genie-jigw.onrender.com",
+        "twiggy-genie-jigw.onrender.com:*",
+        "127.0.0.1:*",
+        "localhost:*"
+    ],
+    allowed_origins=[
+        "https://twiggy-genie-jigw.onrender.com",
+        "http://127.0.0.1:*",
+        "http://localhost:*"
+    ]
+)
 
 # Create the MCP HTTP application
 mcp_http_app = mcp.streamable_http_app(
-    streamable_http_path="/mcp"
+    streamable_http_path="/mcp",
+    transport_security=transport_security
 )
-
 
 # Manage MCP server lifecycle
 @asynccontextmanager
