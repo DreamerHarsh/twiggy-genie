@@ -1,0 +1,8 @@
+TWIGGY GENIE - M6 EVALUATION
+========================================
+Total evaluated: 40
+Successful: 40
+Failed: 0
+Execution success rate: 100.0%
+
+Execution success does not independently prove semantic or safety compliance.
