@@ -17,7 +17,7 @@ load_dotenv()
 MODEL = "gemini-3.5-flash-lite"
 
 API_KEY = os.getenv("GEMINI_API_KEY")
-API_URL = "http://127.0.0.1:8000"
+API_URL = os.getenv("API_BASE_URL", "http://127.0.0.1:8000").rstrip("/")
 MCP_URL = f"{API_URL}/mcp"
 
 if not API_KEY:
@@ -317,3 +317,4 @@ if __name__ == "__main__":
             print("\nGenie:", result["reply"])
 
     asyncio.run(main())
+
